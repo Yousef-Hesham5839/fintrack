@@ -6,6 +6,7 @@ import '../providers/transactions_provider.dart';
 import 'add_transaction_sheet.dart';
 import '../../../analytics/presentation/screens/analytics_screen.dart';
 import '../../../budgets/presentation/screens/budgets_screen.dart';
+import '../../../export/services/pdf_export_service.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -38,6 +39,19 @@ class HomeScreen extends ConsumerWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const BudgetsScreen()),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.picture_as_pdf_outlined),
+            tooltip: 'Export PDF',
+            onPressed: () {
+              final list = transactionsAsync.valueOrNull ?? [];
+              PdfExportService.generateAndShareStatement(
+                transactions: list,
+                totalBalance: balance,
+                totalIncome: income,
+                totalExpense: expense,
               );
             },
           ),
