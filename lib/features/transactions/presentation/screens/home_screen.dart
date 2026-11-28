@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../providers/transactions_provider.dart';
 import 'add_transaction_sheet.dart';
+import '../../../analytics/presentation/screens/analytics_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -18,6 +19,18 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('FinTrack 💰'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.pie_chart_outline),
+            tooltip: 'Analytics',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AnalyticsScreen()),
+              );
+            },
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton(
         backgroundColor: AppTheme.primary,
@@ -85,7 +98,6 @@ class HomeScreen extends ConsumerWidget {
               ],
             ),
           ),
-
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Align(
@@ -96,7 +108,6 @@ class HomeScreen extends ConsumerWidget {
               ),
             ),
           ),
-
           Expanded(
             child: transactionsAsync.when(
               loading: () => const Center(child: CircularProgressIndicator()),
@@ -134,29 +145,39 @@ class HomeScreen extends ConsumerWidget {
                       ),
                       onDismissed: (_) {
                         if (item.id != null) {
-                          ref.read(transactionsProvider.notifier).deleteTransaction(item.id!);
+                          ref
+                              .read(transactionsProvider.notifier)
+                              .deleteTransaction(item.id!);
                         }
                       },
                       child: Card(
                         margin: const EdgeInsets.only(bottom: 12),
                         child: ListTile(
                           leading: CircleAvatar(
-                            backgroundColor: (isIncome ? AppTheme.income : AppTheme.expense)
-                                .withValues(alpha: 0.15),
+                            backgroundColor:
+                                (isIncome ? AppTheme.income : AppTheme.expense)
+                                    .withValues(alpha: 0.15),
                             child: Icon(
-                              isIncome ? Icons.arrow_downward : Icons.arrow_upward,
-                              color: isIncome ? AppTheme.income : AppTheme.expense,
+                              isIncome
+                                  ? Icons.arrow_downward
+                                  : Icons.arrow_upward,
+                              color:
+                                  isIncome ? AppTheme.income : AppTheme.expense,
                             ),
                           ),
-                          title: Text(item.title, style: const TextStyle(fontWeight: FontWeight.bold)),
+                          title: Text(item.title,
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.bold)),
                           subtitle: Text(
                             '${item.category} • ${DateFormat('MMM d, h:mm a').format(item.date)}',
-                            style: TextStyle(color: Colors.grey[400], fontSize: 12),
+                            style: TextStyle(
+                                color: Colors.grey[400], fontSize: 12),
                           ),
                           trailing: Text(
                             '${isIncome ? '+' : '-'}${item.amount.toStringAsFixed(0)} EGP',
                             style: TextStyle(
-                              color: isIncome ? AppTheme.income : AppTheme.expense,
+                              color:
+                                  isIncome ? AppTheme.income : AppTheme.expense,
                               fontWeight: FontWeight.bold,
                               fontSize: 15,
                             ),
@@ -201,10 +222,14 @@ class _SummaryChip extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: const TextStyle(color: Colors.white70, fontSize: 12)),
+            Text(label,
+                style: const TextStyle(color: Colors.white70, fontSize: 12)),
             Text(
               '${amount.toStringAsFixed(0)} EGP',
-              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14),
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 14),
             ),
           ],
         ),
