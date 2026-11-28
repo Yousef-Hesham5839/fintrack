@@ -5,6 +5,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../providers/transactions_provider.dart';
 import 'add_transaction_sheet.dart';
 import '../../../analytics/presentation/screens/analytics_screen.dart';
+import '../../../budgets/presentation/screens/budgets_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -27,6 +28,16 @@ class HomeScreen extends ConsumerWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const AnalyticsScreen()),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.account_balance_wallet_outlined),
+            tooltip: 'Budgets',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const BudgetsScreen()),
               );
             },
           ),
