@@ -1,17 +1,63 @@
-# fintrack
+# 💰 FinTrack — Personal Budget & Expense Tracker
 
-A new Flutter project.
+<p align="center">
+  <img src="assets/icons/app_icon.png" width="120" height="120" style="border-radius: 24px;" alt="FinTrack Icon" />
+</p>
 
-## Getting Started
+<p align="center">
+  <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" />
+  <img src="https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white" alt="Dart" />
+  <img src="https://img.shields.io/badge/Riverpod_2.0-00A8E8?style=for-the-badge&logo=flutter&logoColor=white" alt="Riverpod" />
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
+  <img src="https://img.shields.io/badge/fl__chart-00BFA5?style=for-the-badge&logo=chartdotjs&logoColor=white" alt="fl_chart" />
+  <img src="https://img.shields.io/badge/Biometrics-10B981?style=for-the-badge&logo=android&logoColor=white" alt="Biometrics" />
+</p>
 
-This project is a starting point for a Flutter application.
+A sleek, offline-first **Personal Finance & Expense Tracking application** built with **Flutter**, **Riverpod 2.0 (`AsyncNotifier`)**, and **SQLite**. Features biometric authentication lock, interactive spending analytics charts, monthly budget limits with overspend alerts, and one-tap PDF monthly statement exports.
 
-A few resources to get you started if this is your first Flutter project:
+---
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## ✨ Key Features
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- 🔐 **Biometric Lock Screen**: Secures app entry with native Fingerprint / Face ID (`local_auth`).
+- 💳 **Income & Expense Tracking**: Add transactions by category with automatic balance calculation and swipe-to-delete gestures.
+- 📊 **Interactive Analytics**: Visual Pie Chart (`fl_chart`) breaking down expenses by category and percentage.
+- 🎯 **Monthly Budgets**: Track spending limits per category with progress bars and visual overspend alerts.
+- 📄 **PDF Statement Export**: Generate, preview, print, or share monthly financial statements as formatted PDF documents.
+- 🌙 **Dark Fintech UI**: Modern Material 3 dark slate & emerald teal design.
+
+---
+
+## 🏛️ Architecture Overview
+
+```
+lib/
+├── core/
+│   ├── database/              # SQLite DatabaseHelper (transactions & budgets tables)
+│   └── theme/                 # Dark Fintech AppTheme
+├── features/
+│   ├── auth/                  # Biometric lock screen (local_auth)
+│   ├── transactions/          # Riverpod AsyncNotifier, Home & Add sheet
+│   ├── analytics/             # Interactive fl_chart Pie Chart & breakdown
+│   ├── budgets/               # Monthly limits & overspend progress bars
+│   └── export/                # PDF monthly statement generator
+└── main.dart                  # ProviderScope entry point
+```
+
+---
+
+## 🚀 Getting Started
+
+```bash
+git clone https://github.com/Yousef-Hesham5839/fintrack.git
+cd fintrack
+flutter pub get
+flutter run
+```
+
+---
+
+## 👨‍💻 Author
+
+**Yousef Hesham**  
+- **GitHub**: [@Yousef-Hesham5839](https://github.com/Yousef-Hesham5839)
